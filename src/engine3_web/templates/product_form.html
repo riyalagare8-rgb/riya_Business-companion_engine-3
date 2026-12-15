@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Edit product' if product else 'Add product' }}</h1>
+<form method="post" class="stack">
+  <label>Name <input name="name" value="{{ product.name if product }}" required></label>
+  <label>Category
+    <select name="category" required>
+      {% set current = product.category if product else '' %}
+      {% if current and current not in categories %}<option selected>{{ current }}</option>{% endif %}
+      {% for c in categories %}<option value="{{ c }}" {{ 'selected' if c == current }}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Price (₹) <input name="price" type="number" step="0.01" min="0" value="{{ product.price if product }}" required></label>
+  <label>Quantity in stock <input name="quantity" type="number" min="0" value="{{ product.quantity if product }}" required></label>
+  <label>Reorder level <input name="reorder_level" type="number" min="0" value="{{ product.reorder_level if product else 5 }}" required></label>
+  <label>Expiry date (optional) <input name="expiry_date" type="date" value="{{ product.expiry_date if product and product.expiry_date }}"></label>
+  <div class="row"><button>Save product</button><a href="{{ url_for('products') }}">Cancel</a></div>
+</form>
+{% endblock %}

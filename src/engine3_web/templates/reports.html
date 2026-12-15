@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Business reports</h1>
+<p class="no-print"><button onclick="window.print()">Print reports</button></p>
+
+<div class="panel">
+  <strong>{{ inv|length }}</strong> products, stock worth <strong>₹{{ '%.2f'|format(stock_value) }}</strong>.
+  <strong>{{ low_count }}</strong> below reorder level.<br>
+  <strong>₹{{ '%.2f'|format(pending_total) }}</strong> pending from customers,
+  <strong>{{ overdue_count }}</strong> overdue.
+</div>
+
+<h2>Inventory report</h2>
+<p class="no-print"><a class="btn" href="{{ url_for('inventory_csv') }}">Download CSV</a></p>
+{% if inv %}
+<table>
+  <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Reorder level</th><th>Stock value</th></tr>
+  {% for r in inv %}
+  <tr>
+    <td>{{ r.name }}</td><td>{{ r.category }}</td><td>₹{{ '%.2f'|format(r.price) }}</td>
+    <td class="{{ 'low' if r.quantity <= r.reorder_level }}">{{ r.quantity }}</td>
+    <td>{{ r.reorder_level }}</td><td>₹{{ '%.2f'|format(r.value) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No products yet. Add products to see the inventory report.</p>{% endif %}
+
+<h2 style="margin-top:2rem">Pending payments report</h2>
+<p class="no-print"><a class="btn" href="{{ url_for('payments_csv') }}">Download CSV</a></p>
+{% if pay %}
+<table>
+  <tr><th>Customer</th><th>Phone</th><th>Due date</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th></tr>
+  {% for r in pay %}
+  <tr>
+    <td>{{ r.name }}</td><td>{{ r.phone }}</td><td>{{ r.due_date }}</td>
+    <td>₹{{ '%.2f'|format(r.amount) }}</td><td>₹{{ '%.2f'|format(r.amount_paid) }}</td>
+    <td>₹{{ '%.2f'|format(r.balance) }}</td>
+    <td class="{{ 'low' if r.due_date < today }}">{{ 'Overdue' if r.due_date < today else 'Pending' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No pending payments.</p>{% endif %}
+{% endblock %}
