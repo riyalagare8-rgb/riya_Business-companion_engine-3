@@ -30,7 +30,7 @@
       <tr class="line">
         <td><select name="product_id">
           <option value="">Choose a product</option>
-          {% for p in products %}<option value="{{ p.id }}" data-price="{{ p.price }}" {{ 'selected' if pid == p.id|string }}>{{ p.name }} (₹{{ '%.0f'|format(p.price) }}, {{ p.quantity }} left)</option>{% endfor %}
+          {% for p in products %}<option value="{{ p.id }}" data-price="{{ p.price }}" {{ 'selected' if pid == p.id|string }}>{{ p.name }} ({% if p.price > 0 %}₹{{ '%.0f'|format(p.price) }}{% else %}price not set{% endif %}, {{ p.quantity }} left)</option>{% endfor %}
         </select></td>
         <td><input type="number" name="quantity" min="1" step="1" value="{{ qty }}" style="width:6rem"></td>
         <td class="amt"></td>

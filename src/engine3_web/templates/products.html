@@ -11,13 +11,17 @@
     <button>Search</button>
   </form>
   <a class="btn" href="{{ url_for('add_product') }}">Add product</a>
+  <a class="btn" href="{{ url_for('bulk_edit') }}">Edit all details</a>
+  <a href="{{ url_for('import_products') }}">Import CSV</a>
 </div>
 {% if products %}
 <table>
   <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Expiry</th><th></th></tr>
   {% for p in products %}
   <tr>
-    <td>{{ p.name }}</td><td>{{ p.category }}</td><td>₹{{ '%.2f'|format(p.price) }}</td>
+    <td>{{ p.name }}{% if p.notes %}<br><small class="amber-t">{{ p.notes }}</small>{% endif %}{% if p.pack or p.batch_no %}<br><small class="muted">{{ p.pack or '' }}{% if p.pack and p.batch_no %} · {% endif %}{% if p.batch_no %}Batch {{ p.batch_no }}{% endif %}</small>{% endif %}</td>
+    <td>{{ p.category }}</td>
+    <td>{% if p.price > 0 %}₹{{ '%.2f'|format(p.price) }}{% else %}<span class="low">Not set</span>{% endif %}</td>
     <td class="{{ 'low' if p.quantity <= p.reorder_level }}">{{ p.quantity }}</td>
     <td>{{ p.expiry_date or '' }}</td>
     <td class="row">
@@ -32,5 +36,8 @@
 </table>
 {% else %}
 <p>No products found. Add your first product to start tracking stock.</p>
+{% if not q and not cat and medicine_count %}
+<form method="post" action="{{ url_for('load_medicines') }}"><button>Load items</button></form>
+{% endif %}
 {% endif %}
 {% endblock %}

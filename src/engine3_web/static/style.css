@@ -93,3 +93,7 @@ a.avatar:hover{background:var(--primary);color:#fff;text-decoration:none}
 .topsearch{flex:1;max-width:340px;margin:0 1rem}.topsearch input{width:100%;padding:.4rem .8rem;border-radius:99px;font-size:.9rem}
 @media(max-width:760px){.topsearch{order:3;max-width:none;margin:.5rem 0 0;flex-basis:100%}.topbar{flex-wrap:wrap}}
 @media print{.topsearch{display:none}}
+
+.bulk input{width:100%;min-width:5.5rem;padding:.35rem .5rem;font-size:.95rem}
+.bulk td:first-child{min-width:12rem}
+.savebar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:.7rem 0;display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
